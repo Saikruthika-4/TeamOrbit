@@ -43,4 +43,13 @@ public class WorkTrackingController {
             return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
         }
     }
+
+    @GetMapping("/{employeeId}/stats")
+    public ResponseEntity<?> getProductivityStats(@PathVariable Long employeeId) {
+        try {
+            return ResponseEntity.ok(workTrackingService.getProductivityStats(employeeId));
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
+        }
+    }
 }

@@ -26,4 +26,10 @@ public class EmployeeService {
     public List<Employee> getAllEmployees() {
         return employeeRepository.findAll();
     }
+
+    public void updateTheme(Long id, String theme) {
+        Employee emp = employeeRepository.findById(id).orElseThrow();
+        emp.setThemePreference(theme);
+        employeeRepository.save(emp);
+    }
 }

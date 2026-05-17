@@ -1,10 +1,20 @@
 package com.example.backend.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "employees")
 public class Employee {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
+
+    @Column(unique = true, nullable = false)
     private String email;
+
     private String password;
     private String role;
     private String teamName;
@@ -12,7 +22,11 @@ public class Employee {
     private String bondPeriod;
     private Integer salary;
     private String projectName;
-    private Integer teamSize;
+    private String teamSize;
+    private String employeeIdCode;
+    private String department;
+    private String themePreference = "light";
+    private String skillsList;
 
     public Employee() {
     }
@@ -25,7 +39,7 @@ public class Employee {
         this.role = role;
     }
 
-    public Employee(Long id, String name, String email, String password, String role, String teamName, String teamLeadName, String bondPeriod, Integer salary, String projectName, Integer teamSize) {
+    public Employee(Long id, String name, String email, String password, String role, String teamName, String teamLeadName, String bondPeriod, Integer salary, String projectName, String teamSize) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -69,6 +83,18 @@ public class Employee {
     public String getProjectName() { return projectName; }
     public void setProjectName(String projectName) { this.projectName = projectName; }
 
-    public Integer getTeamSize() { return teamSize; }
-    public void setTeamSize(Integer teamSize) { this.teamSize = teamSize; }
+    public String getTeamSize() { return teamSize; }
+    public void setTeamSize(String teamSize) { this.teamSize = teamSize; }
+
+    public String getEmployeeIdCode() { return employeeIdCode; }
+    public void setEmployeeIdCode(String employeeIdCode) { this.employeeIdCode = employeeIdCode; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getThemePreference() { return themePreference; }
+    public void setThemePreference(String themePreference) { this.themePreference = themePreference; }
+
+    public String getSkillsList() { return skillsList; }
+    public void setSkillsList(String skillsList) { this.skillsList = skillsList; }
 }

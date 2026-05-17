@@ -1,9 +1,14 @@
 package com.example.backend.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "time_logs")
 public class TimeLog {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long employeeId;
     private LocalDateTime loginTime;

@@ -45,11 +45,21 @@ public class AdminController {
         
         // Exclude passwords from response for security
         List<Employee> sanitizedEmployees = allEmployees.stream().map(emp -> {
-            Employee sanitized = new Employee(
-                emp.getId(), emp.getName(), emp.getEmail(), null, emp.getRole(),
-                emp.getTeamName(), emp.getTeamLeadName(), emp.getBondPeriod(), emp.getSalary(),
-                emp.getProjectName(), emp.getTeamSize()
-            );
+            Employee sanitized = new Employee();
+            sanitized.setId(emp.getId());
+            sanitized.setName(emp.getName());
+            sanitized.setEmail(emp.getEmail());
+            sanitized.setRole(emp.getRole());
+            sanitized.setTeamName(emp.getTeamName());
+            sanitized.setTeamLeadName(emp.getTeamLeadName());
+            sanitized.setBondPeriod(emp.getBondPeriod());
+            sanitized.setSalary(emp.getSalary());
+            sanitized.setProjectName(emp.getProjectName());
+            sanitized.setTeamSize(emp.getTeamSize());
+            sanitized.setEmployeeIdCode(emp.getEmployeeIdCode());
+            sanitized.setDepartment(emp.getDepartment());
+            sanitized.setThemePreference(emp.getThemePreference());
+            sanitized.setSkillsList(emp.getSkillsList());
             return sanitized;
         }).toList();
 
@@ -83,8 +93,8 @@ public class AdminController {
             try {
                 Object salObj = updates.get("salary");
                 Integer salary = salObj != null ? Integer.parseInt(salObj.toString()) : null;
-                if (salary != null && (salary < 50000 || salary > 400000)) {
-                    return ResponseEntity.badRequest().body(Map.of("message", "Salary must be between 50,000 and 4,00,000"));
+                if (salary != null && (salary < 10000 || salary > 5000000)) {
+                    return ResponseEntity.badRequest().body(Map.of("message", "Salary must be between 10,000 and 50,00,000"));
                 }
                 emp.setSalary(salary);
             } catch (NumberFormatException e) {
@@ -98,19 +108,26 @@ public class AdminController {
         if (updates.containsKey("projectName")) emp.setProjectName((String) updates.get("projectName"));
         
         if (updates.containsKey("teamSize")) {
-            try {
-                Object tsObj = updates.get("teamSize");
-                Integer ts = tsObj != null ? Integer.parseInt(tsObj.toString()) : null;
-                emp.setTeamSize(ts);
-            } catch (NumberFormatException e) { }
+            Object tsObj = updates.get("teamSize");
+            emp.setTeamSize(tsObj != null ? tsObj.toString() : null);
         }
 
         employeeRepository.save(emp);
 
-        return ResponseEntity.ok(Map.of("message", "Employee updated successfully", "employee", new Employee(
-            emp.getId(), emp.getName(), emp.getEmail(), null, emp.getRole(),
-            emp.getTeamName(), emp.getTeamLeadName(), emp.getBondPeriod(), emp.getSalary(),
-            emp.getProjectName(), emp.getTeamSize()
-        )));
+        Employee resp = new Employee();
+        resp.setId(emp.getId());
+        resp.setName(emp.getName());
+        resp.setEmail(emp.getEmail());
+        resp.setRole(emp.getRole());
+        resp.setTeamName(emp.getTeamName());
+        resp.setTeamLeadName(emp.getTeamLeadName());
+        resp.setBondPeriod(emp.getBondPeriod());
+        resp.setSalary(emp.getSalary());
+        resp.setProjectName(emp.getProjectName());
+        resp.setTeamSize(emp.getTeamSize());
+        resp.setEmployeeIdCode(emp.getEmployeeIdCode());
+        resp.setDepartment(emp.getDepartment());
+
+        return ResponseEntity.ok(Map.of("message", "Employee updated successfully", "employee", resp));
     }
 }

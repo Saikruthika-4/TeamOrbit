@@ -6,6 +6,7 @@ public class LearningRequest {
     private String platformName;
     private String courseName;
     private Integer progress;
+    private Integer lastWatchedTimestamp;
 
     public LearningRequest() {
     }
@@ -40,5 +41,13 @@ public class LearningRequest {
 
     public void setProgress(Integer progress) {
         this.progress = progress;
+    }
+
+    public Integer getLastWatchedTimestamp() {
+        return lastWatchedTimestamp;
+    }
+
+    public void setLastWatchedTimestamp(Integer lastWatchedTimestamp) {
+        this.lastWatchedTimestamp = lastWatchedTimestamp;
     }
 }
