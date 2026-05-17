@@ -57,4 +57,30 @@ public class WorkTrackingService {
                 .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
         return workLogRepository.findByEmployeeId(employeeId);
     }
+
+    public com.example.backend.model.ProductivityStats getProductivityStats(Long employeeId) {
+        LocalDate now = LocalDate.now();
+        
+        List<WorkLog> allLogs = workLogRepository.findByEmployeeId(employeeId);
+        List<WorkLog> dailyLogs = workLogRepository.findByEmployeeIdAndDateAfter(employeeId, now.minusDays(1));
+        List<WorkLog> weeklyLogs = workLogRepository.findByEmployeeIdAndDateAfter(employeeId, now.minusWeeks(1));
+        List<WorkLog> monthlyLogs = workLogRepository.findByEmployeeIdAndDateAfter(employeeId, now.minusMonths(1));
+        List<WorkLog> yearlyLogs = workLogRepository.findByEmployeeIdAndDateAfter(employeeId, now.minusYears(1));
+
+        return new com.example.backend.model.ProductivityStats(
+            calculateAverage(dailyLogs),
+            calculateAverage(weeklyLogs),
+            calculateAverage(monthlyLogs),
+            calculateAverage(yearlyLogs),
+            calculateAverage(allLogs)
+        );
+    }
+
+    private double calculateAverage(List<WorkLog> logs) {
+        if (logs == null || logs.isEmpty()) return 0.0;
+        double totalTasks = logs.stream().mapToDouble(WorkLog::getTotalTasks).sum();
+        double completedTasks = logs.stream().mapToDouble(WorkLog::getTasksCompleted).sum();
+        if (totalTasks == 0) return 0.0;
+        return (completedTasks / totalTasks) * 100.0;
+    }
 }

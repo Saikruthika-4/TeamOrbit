@@ -3,10 +3,7 @@ package com.example.backend.controller;
 import com.example.backend.model.EmployeeProfileResponse;
 import com.example.backend.service.EmployeeService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/employee")
@@ -30,5 +27,11 @@ public class EmployeeController {
         } catch (IllegalArgumentException exception) {
             return ResponseEntity.status(404).body(new EmployeeProfileResponse(exception.getMessage()));
         }
+    }
+
+    @PutMapping("/{id}/theme")
+    public ResponseEntity<?> updateTheme(@PathVariable Long id, @RequestParam String theme) {
+        employeeService.updateTheme(id, theme);
+        return ResponseEntity.ok().build();
     }
 }

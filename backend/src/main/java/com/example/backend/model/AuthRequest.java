@@ -6,6 +6,9 @@ public class AuthRequest {
     private String email;
     private String password;
     private String role;
+    private String employeeIdCode;
+    private String department;
+    private String skillsList;
 
     public AuthRequest() {
     }
@@ -41,4 +44,13 @@ public class AuthRequest {
     public void setRole(String role) {
         this.role = role;
     }
+
+    public String getEmployeeIdCode() { return employeeIdCode; }
+    public void setEmployeeIdCode(String employeeIdCode) { this.employeeIdCode = employeeIdCode; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getSkillsList() { return skillsList; }
+    public void setSkillsList(String skillsList) { this.skillsList = skillsList; }
 }

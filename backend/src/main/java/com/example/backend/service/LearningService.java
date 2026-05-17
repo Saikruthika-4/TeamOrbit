@@ -36,11 +36,20 @@ public class LearningService {
         employeeRepository.findById(request.getEmployeeId())
                 .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
 
-        Learning learning = new Learning();
+        // Check if this course already exists for the employee
+        List<Learning> existingLearnings = learningRepository.findByEmployeeId(request.getEmployeeId());
+        Learning learning = existingLearnings.stream()
+                .filter(l -> l.getCourseName().equalsIgnoreCase(request.getCourseName().trim()))
+                .findFirst()
+                .orElse(new Learning());
+
         learning.setEmployeeId(request.getEmployeeId());
         learning.setPlatformName(request.getPlatformName().trim());
         learning.setCourseName(request.getCourseName().trim());
         learning.setProgress(request.getProgress());
+        if (request.getLastWatchedTimestamp() != null) {
+            learning.setLastWatchedTimestamp(request.getLastWatchedTimestamp());
+        }
 
         return learningRepository.save(learning);
     }

@@ -12,7 +12,11 @@ public class EmployeeProfileResponse {
     private String bondPeriod;
     private Integer salary;
     private String projectName;
-    private Integer teamSize;
+    private String teamSize;
+    private String employeeIdCode;
+    private String department;
+    private String themePreference;
+    private String skillsList;
 
     public EmployeeProfileResponse() {
     }
@@ -33,6 +37,10 @@ public class EmployeeProfileResponse {
         this.salary = employee.getSalary();
         this.projectName = employee.getProjectName();
         this.teamSize = employee.getTeamSize();
+        this.employeeIdCode = employee.getEmployeeIdCode();
+        this.department = employee.getDepartment();
+        this.themePreference = employee.getThemePreference();
+        this.skillsList = employee.getSkillsList();
     }
 
     public String getMessage() { return message; }
@@ -65,6 +73,18 @@ public class EmployeeProfileResponse {
     public String getProjectName() { return projectName; }
     public void setProjectName(String projectName) { this.projectName = projectName; }
 
-    public Integer getTeamSize() { return teamSize; }
-    public void setTeamSize(Integer teamSize) { this.teamSize = teamSize; }
+    public String getTeamSize() { return teamSize; }
+    public void setTeamSize(String teamSize) { this.teamSize = teamSize; }
+
+    public String getEmployeeIdCode() { return employeeIdCode; }
+    public void setEmployeeIdCode(String employeeIdCode) { this.employeeIdCode = employeeIdCode; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getThemePreference() { return themePreference; }
+    public void setThemePreference(String themePreference) { this.themePreference = themePreference; }
+
+    public String getSkillsList() { return skillsList; }
+    public void setSkillsList(String skillsList) { this.skillsList = skillsList; }
 }
